@@ -1,4 +1,5 @@
 import { migrate } from "./migrate.ts";
+import { waitForDatabase } from "./db.ts";
 import { createApp, seedTemplates } from "./app.ts";
 import { geocodeMissing, syncAllVisits } from "./visits.ts";
 import { recordCompletion } from "./routes/gaps.ts";
@@ -22,6 +23,7 @@ async function housekeeping(): Promise<void> {
   }
 }
 
+await waitForDatabase();
 await migrate();
 await seedTemplates();
 const app = createApp();
